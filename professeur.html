@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="description" content="Gérez votre profil professeur, votre tarif horaire et vos demandes.">
+  <meta name="keywords" content="Dar Taalim, espace professeur, tarif horaire, demandes de cours">
+  <title>Espace Professeur — Dar Taalim</title>
+  <link rel="icon" type="image/svg+xml" href="images/icon.svg">
+  <link rel="icon" type="image/png" href="images/icon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- En-tête commun -->
+  <header class="entete-site">
+    <div class="entete-contenu">
+      <a href="index.html" class="logo-site">
+        <img src="images/logo.svg" alt="Dar Taalim - Cours particuliers" width="333" height="96" class="logo-img-entete">
+      </a>
+      <input type="button" id="btn-menu" class="bouton-menu" value="Menu">
+      <nav id="nav-principale" class="nav-principale">
+        <a href="index.html">Accueil</a>
+        <a href="eleve.html">Trouver un professeur</a>
+        <a href="tarifs.html">Tarifs</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <div id="zone-compte" class="zone-compte">
+        <a href="connexion.html" class="lien-compte">Se connecter</a>
+        <a href="inscription.html" class="bouton bouton-petit">S'inscrire</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="conteneur">
+    <!-- Fil d'Ariane -->
+    <nav class="fil-ariane">
+      <a href="index.html">Accueil</a> &rsaquo; <span>Espace Professeur</span>
+    </nav>
+
+    <h1>Espace Professeur</h1>
+    <p class="texte-secondaire">
+      Ajustez votre tarif horaire et répondez aux demandes.
+    </p>
+
+    <section class="carte-formulaire">
+      <div id="profil-prof-carte"></div>
+
+      <!-- Formulaire de modification du tarif horaire -->
+      <form id="form-modif-tarif" class="espace-haut-moyen">
+        <h3>Modifier mon tarif horaire</h3>
+        <div class="grille-champs">
+          <div class="champ-groupe">
+            <span class="libelle-champ">Nouveau tarif horaire (DH/h)</span>
+            <input type="number" id="prof-nouveau-tarif" value="150">
+          </div>
+        </div>
+        <input type="submit" class="bouton bouton-petit" value="Mettre à jour le tarif">
+        <div id="retour-tarif-prof" class="message-retour"></div>
+      </form>
+    </section>
+
+    <!-- Demandes reçues des élèves -->
+    <section class="section-bloc">
+      <h2>Demandes de cours reçues</h2>
+      <div id="retour-demandes" class="message-retour"></div>
+      <div id="liste-demandes" class="grille-cartes"></div>
+    </section>
+  </div>
+
+  <!-- Pied de page unifié à 3 colonnes -->
+  <footer class="pied-site">
+    <div class="pied-contenu">
+      <div class="pied-grille-3">
+        <div class="pied-colonne">
+          <h3>Plateforme</h3>
+          <ul class="pied-colonne-liens">
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="eleve.html">Trouver un professeur</a></li>
+            <li><a href="tarifs.html">Tarifs</a></li>
+          </ul>
+        </div>
+        <div class="pied-colonne">
+          <h3>Espaces</h3>
+          <ul class="pied-colonne-liens">
+            <li><a href="eleve.html">Élève / Étudiant</a></li>
+            <li><a href="famille.html">Parent</a></li>
+            <li><a href="professeur.html">Professeur</a></li>
+          </ul>
+        </div>
+        <div class="pied-colonne">
+          <h3>Aide</h3>
+          <ul class="pied-colonne-liens">
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="tarifs.html#faq">Questions fréquentes</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="pied-bas">
+        <div>
+          <a href="index.html" class="logo-pastille-blanche">
+            <img src="images/logo.svg" alt="Dar Taalim - Cours particuliers" width="333" height="96" class="logo-img-pied">
+          </a>
+        </div>
+        <p class="pied-copyright">&copy; Dar Taalim — Projet pédagogique</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

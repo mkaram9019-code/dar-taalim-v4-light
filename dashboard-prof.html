@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="description" content="Tableau de bord Professeur : classes, devoirs, élèves et rapports.">
+  <meta name="keywords" content="Dar Taalim, tableau de bord professeur, classes, devoirs, suivi élèves">
+  <title>Tableau de bord Professeur — Dar Taalim</title>
+  <link rel="icon" type="image/svg+xml" href="images/icon.svg">
+  <link rel="icon" type="image/png" href="images/icon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- En-tête commun unifié -->
+  <header class="entete-site">
+    <div class="entete-contenu">
+      <a href="index.html" class="logo-site">
+        <img src="images/logo.svg" alt="Dar Taalim - Cours particuliers" width="333" height="96" class="logo-img-entete">
+      </a>
+      <input type="button" id="btn-menu" class="bouton-menu" value="Menu">
+      <nav id="nav-principale" class="nav-principale">
+        <a href="index.html">Accueil</a>
+        <a href="eleve.html">Trouver un professeur</a>
+        <a href="tarifs.html">Tarifs</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <div id="zone-compte" class="zone-compte">
+        <a href="connexion.html" class="lien-compte">Se connecter</a>
+        <a href="inscription.html" class="bouton bouton-petit">S'inscrire</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Bloc affiché si l'utilisateur n'a pas le rôle Professeur -->
+  <div id="bloc-protection-prof" class="conteneur" style="display: none;"></div>
+
+  <!-- Contenu principal Professeur -->
+  <div id="contenu-dashboard-prof" style="display: none;">
+    <div class="dash-layout">
+      <!-- Menu latéral Professeur -->
+      <aside class="dash-sidebar">
+        <a href="index.html" class="dash-marque">
+          <img src="images/icon.svg" alt="Dar Taalim - Cours particuliers" width="96" height="96" class="dash-marque-icone">
+          <span class="dash-marque-texte">DAR TAALIM</span>
+        </a>
+        <div class="dash-sidebar-titre">Espace Professeur</div>
+        <input type="button" class="dash-nav-btn actif" value="Tableau de bord">
+        <input type="button" class="dash-nav-btn" value="Devoirs">
+        <input type="button" class="dash-nav-btn" value="Élèves">
+        <input type="button" class="dash-nav-btn" value="Rapports">
+        <input type="button" class="dash-nav-btn" value="Paramètres">
+      </aside>
+
+      <div class="dash-main">
+        <!-- VUE 1 : TABLEAU DE BORD & MES CLASSES -->
+        <section id="vue-prof-accueil">
+          <div class="prof-entete-accueil">
+            <span class="texte-secondaire texte-petit texte-gras">Tableau de bord</span>
+            <h1 id="prof-bienvenue" class="prof-bienvenue-titre">Bienvenue</h1>
+            <p id="prof-sous-titre" class="texte-secondaire espace-bas-petit"></p>
+
+            <div class="prof-barre-recherche">
+              <span class="libelle-champ">Rechercher une classe, un élève ou une matière</span>
+              <input type="text" id="prof-recherche">
+            </div>
+
+            <div class="prof-actions-rapides">
+              <input type="button" id="btn-prof-creer-devoir" class="bouton bouton-petit" value="+ Créer un devoir">
+              <input type="button" id="btn-prof-parcourir" class="bouton bouton-secondaire bouton-petit" value="Parcourir les matières">
+            </div>
+          </div>
+
+          <div class="entete-ligne-action">
+            <h2 class="sans-marge-bas">Mes classes</h2>
+            <div class="ligne-flex-centre">
+              <span id="prof-ecole-affiche" class="texte-secondaire texte-petit"></span>
+              <input type="button" id="btn-ajouter-classe-haut" class="bouton bouton-secondaire bouton-petit" value="Ajouter une classe">
+            </div>
+          </div>
+
+          <div id="conteneur-mes-classes"></div>
+        </section>
+
+        <!-- VUE 2 : DEVOIRS -->
+        <section id="vue-prof-devoirs" style="display: none;">
+          <div class="entete-ligne-action">
+            <h2 class="sans-marge-bas">Devoirs créés</h2>
+            <input type="button" id="btn-prof-creer-devoir-2" class="bouton bouton-petit" value="+ Créer un devoir">
+          </div>
+          <div id="conteneur-liste-devoirs-prof"></div>
+        </section>
+
+        <!-- VUE 3 : ÉLÈVES & ACCOMPAGNEMENT -->
+        <section id="vue-prof-eleves" style="display: none;">
+          <h2>Mes élèves</h2>
+          <p class="texte-secondaire">
+            Consultez les cours, la progression et envoyez des conseils.
+          </p>
+          <div id="conteneur-liste-eleves-prof"></div>
+        </section>
+
+        <!-- VUE 4 : RAPPORTS -->
+        <section id="vue-prof-rapports" style="display: none;">
+          <h2>Rapports d'activité</h2>
+          <div id="conteneur-rapports-prof"></div>
+        </section>
+
+        <!-- VUE 5 : PARAMÈTRES -->
+        <section id="vue-prof-parametres" style="display: none;">
+          <h2>Paramètres du profil professeur</h2>
+          <div class="carte-formulaire">
+            <form id="form-params-prof">
+              <div class="grille-champs">
+                <div class="champ-groupe">
+                  <span class="libelle-champ">Prénom</span>
+                  <input type="text" id="param-prof-prenom">
+                </div>
+                <div class="champ-groupe">
+                  <span class="libelle-champ">Nom</span>
+                  <input type="text" id="param-prof-nom">
+                </div>
+              </div>
+
+              <div class="grille-champs">
+                <div class="champ-groupe">
+                  <span class="libelle-champ">Statut</span>
+                  <select id="param-prof-type">
+                    <option value="ecole">Je suis professeur dans une école</option>
+                    <option value="tuteur">Je suis tuteur</option>
+                  </select>
+                </div>
+                <div class="champ-groupe">
+                  <span class="libelle-champ">École / établissement (optionnel)</span>
+                  <input type="text" id="param-prof-ecole">
+                </div>
+              </div>
+
+              <input type="submit" class="bouton bouton-petit" value="Enregistrer">
+              <div id="retour-params-prof" class="message-retour"></div>
+            </form>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODALE : AJOUTER UNE CLASSE -->
+  <div id="modal-classe" class="modal-fond">
+    <div class="modal-fenetre modal-etroit">
+      <div class="modal-entete">
+        <h2 id="titre-modal-classe">Ajouter une classe</h2>
+        <input type="button" id="btn-fermer-modal-classe" class="modal-fermer" value="X">
+      </div>
+      <form id="form-creer-classe">
+        <div class="modal-corps">
+          <div class="champ-groupe champ-pleine-largeur">
+            <span class="libelle-champ">Nom de la classe <span class="label-requis-tag">obligatoire</span></span>
+            <input type="text" id="classe-nom">
+          </div>
+          <div class="champ-groupe champ-pleine-largeur">
+            <span class="libelle-champ">Niveau</span>
+            <select id="classe-niveau">
+              <option value="Primaire">Primaire</option>
+              <option value="Collège">Collège</option>
+              <option value="Lycée" selected>Lycée</option>
+              <option value="Université">Université</option>
+            </select>
+          </div>
+          <div class="champ-groupe champ-pleine-largeur">
+            <span class="libelle-champ">Matière principale</span>
+            <select id="classe-matiere">
+              <option value="Mathématiques">Mathématiques</option>
+              <option value="Sciences (Physique & Chimie)">Sciences (Physique &amp; Chimie)</option>
+              <option value="Informatique et Numérique">Informatique et Numérique</option>
+              <option value="Langues (Français & Anglais)">Langues (Français &amp; Anglais)</option>
+              <option value="Sciences de la Vie et de la Terre">Sciences de la Vie et de la Terre</option>
+            </select>
+          </div>
+          <div id="retour-creer-classe" class="message-retour"></div>
+        </div>
+        <div class="modal-pied">
+          <span></span>
+          <input type="submit" class="bouton bouton-petit" value="Créer la classe">
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODALE : CRÉER UN DEVOIR -->
+  <div id="modal-devoir" class="modal-fond">
+    <div class="modal-fenetre modal-etroit">
+      <div class="modal-entete">
+        <h2 id="titre-modal-devoir">Créer un devoir</h2>
+        <input type="button" id="btn-fermer-modal-devoir" class="modal-fermer" value="X">
+      </div>
+      <form id="form-creer-devoir">
+        <div class="modal-corps">
+          <div class="champ-groupe champ-pleine-largeur">
+            <span class="libelle-champ">Classe concernée</span>
+            <select id="devoir-classe"></select>
+          </div>
+          <div class="champ-groupe champ-pleine-largeur">
+            <span class="libelle-champ">Titre du devoir</span>
+            <input type="text" id="devoir-titre">
+          </div>
+          <div class="champ-groupe champ-pleine-largeur">
+            <span class="libelle-champ">Matière</span>
+            <input type="text" id="devoir-matiere">
+          </div>
+          <div class="champ-groupe champ-pleine-largeur">
+            <span class="libelle-champ">Date limite (ex : 2026-05-30)</span>
+            <input type="text" id="devoir-echeance">
+          </div>
+          <div id="retour-creer-devoir" class="message-retour"></div>
+        </div>
+        <div class="modal-pied">
+          <span></span>
+          <input type="submit" class="bouton bouton-petit" value="Assigner le devoir">
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODALE : PARCOURIR LES MATIÈRES -->
+  <div id="modal-matieres" class="modal-fond">
+    <div class="modal-fenetre">
+      <div class="modal-entete">
+        <h2 id="titre-modal-matieres">Parcourir les matières et cours</h2>
+        <input type="button" id="btn-fermer-modal-matieres" class="modal-fermer" value="X">
+      </div>
+      <div class="modal-corps" id="corps-modal-matieres"></div>
+    </div>
+  </div>
+
+  <!-- MODALE : ENVOYER UN CONSEIL / ACCOMPAGNER UN ÉLÈVE -->
+  <div id="modal-conseil-prof" class="modal-fond">
+    <div class="modal-fenetre modal-etroit">
+      <div class="modal-entete">
+        <h2 id="titre-modal-conseil-prof">Accompagner l'élève</h2>
+        <input type="button" id="btn-fermer-modal-conseil" class="modal-fermer" value="X">
+      </div>
+      <form id="form-envoyer-conseil">
+        <div class="modal-corps">
+          <p id="conseil-eleve-nom" class="texte-gras"></p>
+          <div class="champ-groupe champ-pleine-largeur">
+            <span class="libelle-champ">Message ou conseil</span>
+            <textarea id="conseil-prof-texte" rows="3"></textarea>
+          </div>
+          <div id="retour-envoyer-conseil" class="message-retour"></div>
+        </div>
+        <div class="modal-pied">
+          <span></span>
+          <input type="submit" class="bouton bouton-petit" value="Envoyer le conseil">
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Pied de page unifié à 3 colonnes -->
+  <footer class="pied-site">
+    <div class="pied-contenu">
+      <div class="pied-grille-3">
+        <div class="pied-colonne">
+          <h3>Plateforme</h3>
+          <ul class="pied-colonne-liens">
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="eleve.html">Trouver un professeur</a></li>
+            <li><a href="tarifs.html">Tarifs</a></li>
+          </ul>
+        </div>
+        <div class="pied-colonne">
+          <h3>Espaces</h3>
+          <ul class="pied-colonne-liens">
+            <li><a href="eleve.html">Élève / Étudiant</a></li>
+            <li><a href="famille.html">Parent</a></li>
+            <li><a href="professeur.html">Professeur</a></li>
+          </ul>
+        </div>
+        <div class="pied-colonne">
+          <h3>Aide</h3>
+          <ul class="pied-colonne-liens">
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="tarifs.html#faq">Questions fréquentes</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="pied-bas">
+        <div>
+          <a href="index.html" class="logo-pastille-blanche">
+            <img src="images/logo.svg" alt="Dar Taalim - Cours particuliers" width="333" height="96" class="logo-img-pied">
+          </a>
+        </div>
+        <p class="pied-copyright">&copy; Dar Taalim — Projet pédagogique</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="auth.js"></script>
+  <script src="dashboard-prof.js"></script>
+</body>
+</html>

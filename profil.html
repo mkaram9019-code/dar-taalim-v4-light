@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="description" content="Complétez votre profil Dar Taalim avant d'accéder à votre espace.">
+  <meta name="keywords" content="Dar Taalim, profil, élève, parent, professeur">
+  <title>Terminer votre profil — Dar Taalim</title>
+  <link rel="icon" type="image/svg+xml" href="images/icon.svg">
+  <link rel="icon" type="image/png" href="images/icon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- En-tête commun -->
+  <header class="entete-site">
+    <div class="entete-contenu">
+      <a href="index.html" class="logo-site">
+        <img src="images/logo.svg" alt="Dar Taalim - Cours particuliers" width="333" height="96" class="logo-img-entete">
+      </a>
+      <input type="button" id="btn-menu" class="bouton-menu" value="Menu">
+      <nav id="nav-principale" class="nav-principale">
+        <a href="index.html">Accueil</a>
+        <a href="eleve.html">Trouver un professeur</a>
+        <a href="tarifs.html">Tarifs</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <div id="zone-compte" class="zone-compte">
+        <a href="connexion.html" class="lien-compte">Se connecter</a>
+        <a href="inscription.html" class="bouton bouton-petit">S'inscrire</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="conteneur auth-section">
+    <nav class="fil-ariane">
+      <a href="index.html">Accueil</a> <span>&rsaquo;</span> <span>Terminer votre profil</span>
+    </nav>
+
+    <div class="auth-grille">
+      <aside class="auth-colonne-visuel">
+        <img src="images/icon.svg" alt="Dar Taalim - Cours particuliers" width="96" height="96" class="logo-icon-visuel">
+        <h3>En bref</h3>
+        <p id="profil-fait-role" class="texte-secondaire">
+          Votre profil adapte votre espace à vos objectifs.
+        </p>
+      </aside>
+
+      <div class="auth-colonne-formulaire">
+        <img src="images/logo.svg" alt="Dar Taalim - Cours particuliers" width="333" height="96" class="logo-auth-centre">
+        <span id="badge-role-profil" class="badge">Profil</span>
+        <h1 id="titre-profil-etape-b">Terminer votre profil</h1>
+        <p class="texte-secondaire">
+          Complétez ces champs pour continuer.
+        </p>
+
+        <form id="form-etape-b">
+          <!-- Options spécifiques au Professeur -->
+          <div id="bloc-prof-etape-b" style="display: none;">
+            <div class="champ-groupe champ-pleine-largeur">
+              <span class="libelle-champ">Votre statut <span class="label-requis-tag">obligatoire</span></span>
+              <div class="grille-type-prof">
+                <div class="carte-radio-prof" id="label-type-ecole">
+                  <input type="radio" id="prof-type-ecole" name="prof-type" value="ecole">
+                  <strong>Professeur en école</strong>
+                  <p class="texte-secondaire texte-petit">Gérer des classes pour un établissement.</p>
+                </div>
+
+                <div class="carte-radio-prof" id="label-type-tuteur">
+                  <input type="radio" id="prof-type-tuteur" name="prof-type" value="tuteur">
+                  <strong>Tuteur particulier</strong>
+                  <p class="texte-secondaire texte-petit">Donner des cours particuliers individuels.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Prénom et Nom -->
+          <div class="grille-champs">
+            <div class="champ-groupe">
+              <span class="libelle-champ">Prénom <span class="label-requis-tag">obligatoire</span></span>
+              <input type="text" id="profil-prenom">
+            </div>
+
+            <div class="champ-groupe">
+              <span class="libelle-champ">Nom <span class="label-requis-tag">obligatoire</span></span>
+              <input type="text" id="profil-nom">
+            </div>
+          </div>
+
+          <!-- Date de naissance : Mois et Année -->
+          <div class="champ-groupe champ-pleine-largeur">
+            <span class="libelle-champ">Date de naissance <span class="label-requis-tag">obligatoire</span></span>
+            <div class="ligne-dob">
+              <select id="profil-mois"></select>
+              <select id="profil-annee"></select>
+            </div>
+          </div>
+
+          <!-- École optionnelle pour le professeur -->
+          <div id="bloc-prof-ecole" class="champ-groupe champ-pleine-largeur" style="display: none;">
+            <span class="libelle-champ">Votre école / établissement <span class="label-requis-tag">(optionnel)</span></span>
+            <input type="text" id="profil-ecole">
+          </div>
+
+          <!-- Code de classe optionnel pour l'élève -->
+          <div id="bloc-eleve-code" class="champ-groupe champ-pleine-largeur" style="display: none;">
+            <span class="libelle-champ">Vous avez un code de classe ? <span class="label-requis-tag">(optionnel)</span></span>
+            <input type="text" id="profil-code-classe">
+          </div>
+
+          <input type="submit" id="btn-entrer-profil" class="bouton bouton-pleine-largeur-submit" value="Entrer">
+          <div id="retour-etape-b" class="message-retour"></div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pied de page unifié à 3 colonnes -->
+  <footer class="pied-site">
+    <div class="pied-contenu">
+      <div class="pied-grille-3">
+        <div class="pied-colonne">
+          <h3>Plateforme</h3>
+          <ul class="pied-colonne-liens">
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="eleve.html">Trouver un professeur</a></li>
+            <li><a href="tarifs.html">Tarifs</a></li>
+          </ul>
+        </div>
+        <div class="pied-colonne">
+          <h3>Espaces</h3>
+          <ul class="pied-colonne-liens">
+            <li><a href="eleve.html">Élève / Étudiant</a></li>
+            <li><a href="famille.html">Parent</a></li>
+            <li><a href="professeur.html">Professeur</a></li>
+          </ul>
+        </div>
+        <div class="pied-colonne">
+          <h3>Aide</h3>
+          <ul class="pied-colonne-liens">
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="tarifs.html#faq">Questions fréquentes</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="pied-bas">
+        <div>
+          <a href="index.html" class="logo-pastille-blanche">
+            <img src="images/logo.svg" alt="Dar Taalim - Cours particuliers" width="333" height="96" class="logo-img-pied">
+          </a>
+        </div>
+        <p class="pied-copyright">&copy; Dar Taalim — Projet pédagogique</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="auth.js"></script>
+</body>
+</html>

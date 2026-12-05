@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="description" content="Créez votre compte Dar Taalim : Élève / Étudiant, Parent ou Professeur.">
+  <meta name="keywords" content="Dar Taalim, inscription, compte élève, compte parent, compte professeur">
+  <title>Inscription — Dar Taalim</title>
+  <link rel="icon" type="image/svg+xml" href="images/icon.svg">
+  <link rel="icon" type="image/png" href="images/icon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- En-tête commun -->
+  <header class="entete-site">
+    <div class="entete-contenu">
+      <a href="index.html" class="logo-site">
+        <img src="images/logo.svg" alt="Dar Taalim - Cours particuliers" width="333" height="96" class="logo-img-entete">
+      </a>
+      <input type="button" id="btn-menu" class="bouton-menu" value="Menu">
+      <nav id="nav-principale" class="nav-principale">
+        <a href="index.html">Accueil</a>
+        <a href="eleve.html">Trouver un professeur</a>
+        <a href="tarifs.html">Tarifs</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <div id="zone-compte" class="zone-compte">
+        <a href="connexion.html" class="lien-compte">Se connecter</a>
+        <a href="inscription.html" class="bouton bouton-petit">S'inscrire</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="conteneur auth-section">
+    <!-- ÉTAPE 0 : Choix du rôle avec 3 grandes cartes -->
+    <section id="vue-choix-role">
+      <nav class="fil-ariane">
+        <a href="index.html">Accueil</a> <span>&rsaquo;</span> <span>Inscription</span>
+      </nav>
+
+      <img src="images/logo.svg" alt="Dar Taalim - Cours particuliers" width="333" height="96" class="logo-auth-centre">
+      <h1 class="titre-centre">Choisir votre rôle</h1>
+      <p class="texte-secondaire sous-titre-centre">
+        Sélectionnez votre profil pour commencer.
+      </p>
+
+      <div class="grille-roles-khan">
+        <article id="carte-role-eleve" class="carte-role-grande">
+          <div>
+            <div class="icone-role-cercle">E</div>
+            <h3>Élève / Étudiant</h3>
+            <p class="texte-secondaire">Choisissez vos matières et progressez à votre rythme.</p>
+          </div>
+          <input type="button" class="bouton bouton-petit" value="S'inscrire comme élève">
+        </article>
+
+        <article id="carte-role-parent" class="carte-role-grande">
+          <div>
+            <div class="icone-role-cercle">P</div>
+            <h3>Parent</h3>
+            <p class="texte-secondaire">Suivez les cours et devoirs de votre enfant.</p>
+          </div>
+          <input type="button" class="bouton bouton-petit" value="S'inscrire comme parent">
+        </article>
+
+        <article id="carte-role-professeur" class="carte-role-grande">
+          <div>
+            <div class="icone-role-cercle">Pr</div>
+            <h3>Professeur</h3>
+            <p class="texte-secondaire">Créez vos classes et accompagnez vos élèves.</p>
+          </div>
+          <input type="button" class="bouton bouton-petit" value="S'inscrire comme professeur">
+        </article>
+      </div>
+
+      <p class="texte-secondaire texte-centre">
+        Déjà un compte ? <a href="connexion.html"><strong>Se connecter</strong></a>
+      </p>
+    </section>
+
+    <!-- ÉTAPE A : Formulaire d'inscription -->
+    <section id="vue-etape-a" style="display: none;">
+      <nav class="fil-ariane">
+        <a href="index.html">Accueil</a> <span>&rsaquo;</span> <span>Inscription</span>
+      </nav>
+
+      <div class="auth-grille">
+        <aside class="auth-colonne-visuel">
+          <img src="images/icon.svg" alt="Dar Taalim - Cours particuliers" width="96" height="96" class="logo-icon-visuel">
+          <h3>En bref</h3>
+          <p id="texte-saviez-vous" class="texte-secondaire">
+            Une séance régulière par semaine garantit des progrès durables.
+          </p>
+        </aside>
+
+        <div class="auth-colonne-formulaire">
+          <img src="images/logo.svg" alt="Dar Taalim - Cours particuliers" width="333" height="96" class="logo-auth-centre">
+          <input type="button" id="btn-changer-role" class="lien-retour-role" value="&lsaquo; Choisir un autre rôle">
+          <h1 id="titre-etape-a">Créer votre compte</h1>
+
+          <form id="form-etape-a">
+            <div class="boite-cgu">
+              <input type="checkbox" id="etape-a-cgu">
+              <span>J'accepte les CGU et la politique de confidentialité.</span>
+            </div>
+            <span id="err-etape-a-cgu" class="erreur-champ"></span>
+
+            <div class="champ-groupe champ-pleine-largeur">
+              <span class="libelle-champ">Email <span class="label-requis-tag">obligatoire</span></span>
+              <input type="email" id="etape-a-email">
+              <span id="err-etape-a-email" class="erreur-champ"></span>
+            </div>
+
+            <div class="champ-groupe champ-pleine-largeur">
+              <span class="libelle-champ">Mot de passe <span class="label-requis-tag">obligatoire</span></span>
+              <p class="texte-secondaire texte-petit">8 caractères minimum.</p>
+              <div class="champ-mdp-conteneur">
+                <input type="password" id="etape-a-mdp">
+                <input type="button" id="btn-oeil-etape-a" class="mdp-oeil-btn" value="Afficher">
+              </div>
+              <span id="err-etape-a-mdp" class="erreur-champ"></span>
+            </div>
+
+            <input type="submit" class="bouton bouton-pleine-largeur-submit" value="S'inscrire">
+            <div id="retour-etape-a" class="message-retour"></div>
+          </form>
+
+          <p class="texte-secondaire espace-haut-moyen">
+            Déjà un compte ? <a href="connexion.html"><strong>Se connecter</strong></a>
+          </p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Pied de page unifié à 3 colonnes -->
+  <footer class="pied-site">
+    <div class="pied-contenu">
+      <div class="pied-grille-3">
+        <div class="pied-colonne">
+          <h3>Plateforme</h3>
+          <ul class="pied-colonne-liens">
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="eleve.html">Trouver un professeur</a></li>
+            <li><a href="tarifs.html">Tarifs</a></li>
+          </ul>
+        </div>
+        <div class="pied-colonne">
+          <h3>Espaces</h3>
+          <ul class="pied-colonne-liens">
+            <li><a href="eleve.html">Élève / Étudiant</a></li>
+            <li><a href="famille.html">Parent</a></li>
+            <li><a href="professeur.html">Professeur</a></li>
+          </ul>
+        </div>
+        <div class="pied-colonne">
+          <h3>Aide</h3>
+          <ul class="pied-colonne-liens">
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="tarifs.html#faq">Questions fréquentes</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="pied-bas">
+        <div>
+          <a href="index.html" class="logo-pastille-blanche">
+            <img src="images/logo.svg" alt="Dar Taalim - Cours particuliers" width="333" height="96" class="logo-img-pied">
+          </a>
+        </div>
+        <p class="pied-copyright">&copy; Dar Taalim — Projet pédagogique</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="auth.js"></script>
+</body>
+</html>

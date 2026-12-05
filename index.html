@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="description" content="Cours particuliers au Maroc, du collège à l'université, en ligne ou à domicile.">
+  <meta name="keywords" content="Dar Taalim, cours particuliers, Maroc, soutien scolaire, FSSM, Marrakech">
+  <title>Dar Taalim — Cours particuliers au Maroc</title>
+  <link rel="icon" type="image/svg+xml" href="images/icon.svg">
+  <link rel="icon" type="image/png" href="images/icon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- En-tête commun à toutes les pages -->
+  <header class="entete-site">
+    <div class="entete-contenu">
+      <a href="index.html" class="logo-site">
+        <img src="images/logo.svg" alt="Dar Taalim - Cours particuliers" width="333" height="96" class="logo-img-entete">
+      </a>
+      <input type="button" id="btn-menu" class="bouton-menu" value="Menu">
+      <nav id="nav-principale" class="nav-principale">
+        <a href="index.html" class="lien-actif">Accueil</a>
+        <a href="eleve.html">Trouver un professeur</a>
+        <a href="tarifs.html">Tarifs</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <div id="zone-compte" class="zone-compte">
+        <a href="connexion.html" class="lien-compte">Se connecter</a>
+        <a href="inscription.html" class="bouton bouton-petit">S'inscrire</a>
+      </div>
+    </div>
+  </header>
+
+  <div>
+    <!-- Section d'ouverture en deux colonnes -->
+    <section class="section-heros">
+      <div class="conteneur heros-grille">
+        <div class="heros-gauche">
+          <h1 class="titre-heros">Trouvez votre professeur particulier</h1>
+          <p class="texte-secondaire">
+            Cours sur mesure du collège à l'université, en ligne ou à domicile.
+          </p>
+          <div class="heros-photo-cadre">
+            <img src="images/etude-maroc.jpg" alt="Une élève accompagnée par sa professeure lors d'un cours particulier" width="1200" height="800" class="heros-photo-img">
+            <div class="heros-photo-legende">
+              <span><strong>Collège, Lycée et Université</strong></span>
+              <span>En ligne ou à domicile</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="heros-droite">
+          <h2>Commencer</h2>
+          <div class="cartes-espaces">
+            <a href="inscription.html?role=eleve" class="carte-espace">
+              <div>
+                <strong>Élève / Étudiant</strong>
+                <span>Trouver un professeur et progresser</span>
+              </div>
+              <span class="fleche-glisse">&rsaquo;</span>
+            </a>
+            <a href="inscription.html?role=parent" class="carte-espace">
+              <div>
+                <strong>Parent</strong>
+                <span>Suivre la scolarité de mon enfant</span>
+              </div>
+              <span class="fleche-glisse">&rsaquo;</span>
+            </a>
+            <a href="inscription.html?role=professeur" class="carte-espace">
+              <div>
+                <strong>Professeur</strong>
+                <span>Proposer des cours et suivre des élèves</span>
+              </div>
+              <span class="fleche-glisse">&rsaquo;</span>
+            </a>
+          </div>
+          <p class="texte-secondaire">
+            Déjà inscrit ? <a href="connexion.html">Se connecter</a> · <a href="contact.html">Contact</a>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bande horizontale de 4 chiffres clés -->
+    <section class="bande-chiffres">
+      <div class="conteneur grille-chiffres">
+        <div class="chiffre-item">
+          <span class="chiffre-valeur">10</span>
+          <span class="chiffre-libelle">professeurs vérifiés</span>
+        </div>
+        <div class="chiffre-item">
+          <span class="chiffre-valeur">5</span>
+          <span class="chiffre-libelle">villes couvertes</span>
+        </div>
+        <div class="chiffre-item">
+          <span class="chiffre-valeur">6</span>
+          <span class="chiffre-libelle">matières disponibles</span>
+        </div>
+        <div class="chiffre-item">
+          <span class="chiffre-valeur">1<sup>re</sup></span>
+          <span class="chiffre-libelle">séance d'essai offerte</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section Comment ça marche en 3 étapes -->
+    <section class="section-bloc">
+      <div class="conteneur">
+        <h2>Comment ça marche</h2>
+        <div class="grille-cartes">
+          <article class="carte">
+            <span class="numero-etape">1</span>
+            <h3>Recherchez</h3>
+            <p class="texte-secondaire">
+              Filtrez par matière, ville, niveau et budget.
+            </p>
+          </article>
+          <article class="carte">
+            <span class="numero-etape">2</span>
+            <h3>Comparez</h3>
+            <p class="texte-secondaire">
+              Consultez les tarifs, les notes et le mode.
+            </p>
+          </article>
+          <article class="carte">
+            <span class="numero-etape">3</span>
+            <h3>Réservez</h3>
+            <p class="texte-secondaire">
+              Planifiez votre première séance d'essai offerte.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section interactive des parcours et filières FSSM -->
+    <section class="section-bloc">
+      <div class="conteneur">
+        <h2 class="titre-centre">Explorez par parcours</h2>
+        <div id="pilules-filieres" class="rangee-pilules"></div>
+        <div id="panneau-filiere" class="panneau-filiere" style="display: none;"></div>
+      </div>
+    </section>
+
+    <!-- Aperçu des tarifs relié à l'objet TARIFS dans script.js -->
+    <section class="section-bloc">
+      <div class="conteneur">
+        <h2 class="titre-centre">Nos tarifs</h2>
+        <p class="texte-secondaire sous-titre-centre">
+          Formules sans engagement avec première séance d'essai offerte.
+        </p>
+        <div id="grille-tarifs-accueil" class="tarifs-grille-formules"></div>
+        <p class="texte-centre espace-haut-grand">
+          <a href="tarifs.html" class="bouton bouton-secondaire">Voir tous les tarifs</a>
+        </p>
+      </div>
+    </section>
+
+    <!-- Section Pourquoi Dar Taalim avec 4 engagements -->
+    <section class="section-bloc">
+      <div class="conteneur">
+        <h2>Pourquoi Dar Taalim</h2>
+        <div class="grille-cartes grille-quatre">
+          <article class="carte">
+            <h3>Simplicité</h3>
+            <p class="texte-secondaire">Trouvez un professeur adapté en quelques clics.</p>
+          </article>
+          <article class="carte">
+            <h3>Confiance</h3>
+            <p class="texte-secondaire">Tarifs affichés à l'avance et profils vérifiés.</p>
+          </article>
+          <article class="carte">
+            <h3>Flexibilité</h3>
+            <p class="texte-secondaire">Cours en ligne ou à domicile selon votre rythme.</p>
+          </article>
+          <article class="carte">
+            <h3>Proximité</h3>
+            <p class="texte-secondaire">Accompagnement aligné sur les programmes marocains.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bandeau d'appel à l'action final -->
+    <section class="section-bloc">
+      <div class="conteneur">
+        <div class="bandeau-cta-final">
+          <h2>Réservez votre première séance offerte</h2>
+          <p>
+            Choisissez votre professeur et fixez votre premier créneau.
+          </p>
+          <div class="bandeau-cta-actions">
+            <a href="eleve.html" class="bouton bouton-clair">Trouver un professeur</a>
+            <a href="inscription.html" class="bouton bouton-contour-clair">Créer un compte</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Pied de page unifié à 3 colonnes -->
+  <footer class="pied-site">
+    <div class="pied-contenu">
+      <div class="pied-grille-3">
+        <div class="pied-colonne">
+          <h3>Plateforme</h3>
+          <ul class="pied-colonne-liens">
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="eleve.html">Trouver un professeur</a></li>
+            <li><a href="tarifs.html">Tarifs</a></li>
+          </ul>
+        </div>
+        <div class="pied-colonne">
+          <h3>Espaces</h3>
+          <ul class="pied-colonne-liens">
+            <li><a href="eleve.html">Élève / Étudiant</a></li>
+            <li><a href="famille.html">Parent</a></li>
+            <li><a href="professeur.html">Professeur</a></li>
+          </ul>
+        </div>
+        <div class="pied-colonne">
+          <h3>Aide</h3>
+          <ul class="pied-colonne-liens">
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="tarifs.html#faq">Questions fréquentes</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="pied-bas">
+        <div>
+          <a href="index.html" class="logo-pastille-blanche">
+            <img src="images/logo.svg" alt="Dar Taalim - Cours particuliers" width="333" height="96" class="logo-img-pied">
+          </a>
+        </div>
+        <p class="pied-copyright">&copy; Dar Taalim — Projet pédagogique</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

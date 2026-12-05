@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="description" content="Tableau de bord Élève / Étudiant : cours, progression, profil et professeurs.">
+  <meta name="keywords" content="Dar Taalim, tableau de bord élève, cours, progression, devoirs">
+  <title>Tableau de bord Élève / Étudiant — Dar Taalim</title>
+  <link rel="icon" type="image/svg+xml" href="images/icon.svg">
+  <link rel="icon" type="image/png" href="images/icon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- En-tête principal unifié -->
+  <header class="entete-site">
+    <div class="entete-contenu">
+      <a href="index.html" class="logo-site">
+        <img src="images/logo.svg" alt="Dar Taalim - Cours particuliers" width="333" height="96" class="logo-img-entete">
+      </a>
+      <input type="button" id="btn-menu" class="bouton-menu" value="Menu">
+      <nav id="nav-principale" class="nav-principale">
+        <a href="index.html">Accueil</a>
+        <a href="eleve.html">Trouver un professeur</a>
+        <a href="tarifs.html">Tarifs</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <div id="zone-compte" class="zone-compte">
+        <a href="connexion.html" class="lien-compte">Se connecter</a>
+        <a href="inscription.html" class="bouton bouton-petit">S'inscrire</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Zone affichée uniquement si un autre rôle essaie d'accéder à cette page -->
+  <div id="bloc-protection-eleve" class="conteneur" style="display: none;"></div>
+
+  <!-- Contenu principal Élève / Étudiant -->
+  <div id="contenu-dashboard-eleve" style="display: none;">
+    <!-- Bandeau supérieur : série hebdomadaire, niveau et barre de progression -->
+    <section class="dash-bandeau-streak">
+      <div class="dash-streak-contenu">
+        <span id="streak-message" class="texte-gras">Lancez votre série hebdomadaire !</span>
+        <div class="dash-streak-stats">
+          <span class="streak-badge-flamme">
+            <span id="stat-serie">0</span> semaine(s) de série
+          </span>
+          <span class="badge" id="stat-points">0 pts d'énergie</span>
+          <div class="barre-niveau-conteneur">
+            <div class="barre-niveau-entete">
+              <span id="stat-niveau-jeu">Niveau 1</span>
+              <span id="stat-competences" class="texte-secondaire">0 / 4</span>
+            </div>
+            <div class="barre-progression-fond">
+              <div id="barre-niveau-remplissage" class="barre-progression-remplie"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- En-tête d'identité de l'élève -->
+    <section class="dash-profil-entete">
+      <div class="dash-profil-ligne">
+        <div class="dash-identite">
+          <div id="eleve-avatar" class="avatar-cercle">E</div>
+          <div>
+            <h1 id="eleve-bienvenue" class="titre-moyen-compact">Bienvenue</h1>
+            <p id="eleve-sous-titre" class="texte-secondaire texte-petit sans-marge-bas">
+              Niveau non défini
+            </p>
+          </div>
+        </div>
+        <div class="groupe-options">
+          <input type="button" id="btn-ouvrir-personnaliser-haut" class="bouton bouton-secondaire bouton-petit" value="Personnaliser niveau et cours">
+          <input type="button" id="btn-aller-profil" class="bouton bouton-secondaire bouton-petit" value="Modifier mon profil">
+        </div>
+      </div>
+    </section>
+
+    <!-- Corps en 2 colonnes : menu latéral + contenu actif -->
+    <div class="dash-layout">
+      <aside class="dash-sidebar">
+        <a href="index.html" class="dash-marque">
+          <img src="images/icon.svg" alt="Dar Taalim - Cours particuliers" width="96" height="96" class="dash-marque-icone">
+          <span class="dash-marque-texte">DAR TAALIM</span>
+        </a>
+        <div class="dash-sidebar-titre">Mon espace</div>
+        <input type="button" class="dash-nav-btn actif" value="Mes cours">
+        <div class="dash-sidebar-titre">Mon compte</div>
+        <input type="button" class="dash-nav-btn" value="Progression">
+        <input type="button" class="dash-nav-btn" value="Profil">
+        <input type="button" class="dash-nav-btn" value="Professeurs">
+      </aside>
+
+      <div class="dash-main">
+        <!-- ONGLET 1 : MES COURS -->
+        <section id="onglet-cours">
+          <div class="entete-ligne-action">
+            <h2 class="sans-marge-bas">Mes cours</h2>
+            <input type="button" id="btn-modifier-cours" class="bouton bouton-petit" value="Modifier mes cours">
+          </div>
+
+          <div class="grille-mes-cours">
+            <div class="colonne-liste-cours" id="liste-mes-cours"></div>
+
+            <div class="colonne-laterale-cours">
+              <div class="carte-ajouter-cours">
+                <span class="plus-rond">+</span>
+                <strong class="carte-ajouter-titre">Ajouter un cours</strong>
+                <p class="texte-secondaire texte-petit">Choisissez parmi nos matières disponibles</p>
+                <input type="button" id="btn-ajouter-autre-cours" class="bouton bouton-petit" value="Choisir des cours">
+              </div>
+
+              <!-- Devoirs reçus depuis les classes rejointes -->
+              <div id="bloc-devoirs-eleve" class="carte">
+                <h3>Devoirs assignés</h3>
+                <div id="liste-devoirs-eleve" class="texte-secondaire texte-petit">
+                  Aucun devoir assigné.
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ONGLET 2 : PROGRESSION -->
+        <section id="onglet-progression" style="display: none;">
+          <h2>Ma progression</h2>
+          <p class="texte-secondaire">Suivez vos cours terminés et votre temps d'exercice.</p>
+
+          <div class="grille-champs espace-bas-moyen">
+            <div class="champ-groupe">
+              <span class="libelle-champ">Période</span>
+              <select id="filtre-prog-periode">
+                <option value="semaine">Cette semaine</option>
+                <option value="mois">Ce mois-ci</option>
+                <option value="tout">Tout l'historique</option>
+              </select>
+            </div>
+            <div class="champ-groupe">
+              <span class="libelle-champ">Contenu</span>
+              <select id="filtre-prog-matiere">
+                <option value="tout">Tous mes cours</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grille-cartes espace-bas-moyen">
+            <div class="carte">
+              <span class="texte-secondaire">Minutes d'exercice</span>
+              <div id="prog-minutes" class="stat-valeur-grande">0 min</div>
+            </div>
+            <div class="carte">
+              <span class="texte-secondaire">Cours complétés</span>
+              <div id="prog-termines" class="stat-valeur-grande">0</div>
+            </div>
+            <div class="carte">
+              <span class="texte-secondaire">Points d'énergie</span>
+              <div id="prog-points" class="stat-valeur-grande">0</div>
+            </div>
+          </div>
+
+          <div id="details-progression-cours"></div>
+        </section>
+
+        <!-- ONGLET 3 : PROFIL -->
+        <section id="onglet-profil" style="display: none;">
+          <h2>Mon profil</h2>
+          <div class="grille-cartes espace-bas-moyen">
+            <div class="carte">
+              <h3>Statistiques</h3>
+              <p><strong>Nom complet :</strong> <span id="profil-nom-complet"></span></p>
+              <p><strong>Email / Identifiant :</strong> <span id="profil-identifiant"></span></p>
+              <p><strong>Niveau :</strong> <span id="profil-niveau-txt"></span></p>
+              <p><strong>Points d'énergie :</strong> <span id="profil-pts-txt"></span></p>
+              <p><strong>Cours terminés :</strong> <span id="profil-lecons-txt"></span></p>
+            </div>
+
+            <div class="carte">
+              <h3>Badges obtenus</h3>
+              <div id="profil-badges" class="liste-badges-flex"></div>
+            </div>
+          </div>
+
+          <div class="carte-formulaire">
+            <h3>Mettre à jour mes informations</h3>
+            <form id="form-maj-profil-eleve">
+              <div class="grille-champs">
+                <div class="champ-groupe">
+                  <span class="libelle-champ">Prénom</span>
+                  <input type="text" id="maj-eleve-prenom">
+                </div>
+                <div class="champ-groupe">
+                  <span class="libelle-champ">Nom</span>
+                  <input type="text" id="maj-eleve-nom">
+                </div>
+              </div>
+              <div class="champ-groupe champ-pleine-largeur">
+                <span class="libelle-champ">Présentation / Objectif scolaire</span>
+                <textarea id="maj-eleve-bio" rows="2"></textarea>
+              </div>
+              <input type="submit" class="bouton bouton-petit" value="Enregistrer">
+              <div id="retour-maj-profil-eleve" class="message-retour"></div>
+            </form>
+          </div>
+        </section>
+
+        <!-- ONGLET 4 : PROFESSEURS -->
+        <section id="onglet-professeurs" style="display: none;">
+          <div class="entete-ligne-action">
+            <h2 class="sans-marge-bas">Mes professeurs</h2>
+            <span class="texte-secondaire texte-petit">ID élève : <strong id="eleve-id-public"></strong></span>
+          </div>
+          <p class="texte-secondaire">
+            Reliez vos classes et consultez les conseils de vos professeurs.
+          </p>
+
+          <div class="grille-cartes espace-bas-grand">
+            <!-- Rejoindre une classe par code -->
+            <div class="carte">
+              <h3>Rejoindre une classe</h3>
+              <p class="texte-secondaire texte-petit">Code fourni par votre professeur (ex : DT-3M8P2L).</p>
+              <form id="form-rejoindre-classe">
+                <div class="champ-groupe champ-pleine-largeur">
+                  <span class="libelle-champ">Code de classe</span>
+                  <input type="text" id="input-code-classe">
+                </div>
+                <input type="submit" class="bouton bouton-petit" value="Rejoindre la classe">
+                <div id="retour-code-classe" class="message-retour"></div>
+              </form>
+            </div>
+
+            <!-- Ajouter un professeur par email -->
+            <div class="carte">
+              <h3>Ajouter un professeur</h3>
+              <p class="texte-secondaire texte-petit">Saisissez l'email du professeur (ex : youssef.bennani@demo.ma).</p>
+              <form id="form-ajouter-prof-email">
+                <div class="champ-groupe champ-pleine-largeur">
+                  <span class="libelle-champ">Email du professeur</span>
+                  <input type="email" id="input-email-prof">
+                </div>
+                <input type="submit" class="bouton bouton-petit" value="Ajouter">
+                <div id="retour-email-prof" class="message-retour"></div>
+              </form>
+            </div>
+          </div>
+
+          <div class="carte espace-bas-moyen">
+            <h3>Classes et professeurs liés</h3>
+            <div id="liste-profs-classes"></div>
+          </div>
+
+          <div class="carte">
+            <h3>Conseils reçus</h3>
+            <div id="liste-conseils-profs"></div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- FENÊTRE MODALE « PERSONNALISER » EN 2 ÉTAPES -->
+  <div id="modal-personnaliser" class="modal-fond">
+    <div class="modal-fenetre">
+      <div class="modal-entete">
+        <h2 id="titre-modal-pers">Personnaliser Dar Taalim</h2>
+        <input type="button" id="btn-fermer-personnaliser" class="modal-fermer" value="X">
+      </div>
+
+      <div class="modal-banniere">
+        <h3 id="pers-banniere-titre">Quel est votre niveau ?</h3>
+        <p id="pers-banniere-sous">Nous adaptons les cours à votre parcours.</p>
+      </div>
+
+      <div class="modal-corps">
+        <!-- Étape 1 : Choix du niveau -->
+        <div id="pers-etape-1">
+          <div id="pers-grille-niveaux" class="grille-niveaux-modal"></div>
+        </div>
+
+        <!-- Étape 2 : Choix des cours -->
+        <div id="pers-etape-2" style="display: none;">
+          <p id="pers-compteur-selection" class="texte-secondaire espace-bas-petit"></p>
+          <div id="pers-liste-matieres"></div>
+        </div>
+
+        <div id="pers-erreur" class="message-retour message-erreur"></div>
+      </div>
+
+      <div class="modal-pied">
+        <div>
+          <input type="button" id="btn-pers-retour" class="bouton bouton-secondaire bouton-petit" style="display: none;" value="Retour">
+        </div>
+        <div class="indicateur-etapes">
+          <span id="txt-etape-pers">Étape 1 sur 2</span>
+          <span id="dot-etape-1" class="point-etape actif"></span>
+          <span id="dot-etape-2" class="point-etape"></span>
+        </div>
+        <div>
+          <input type="button" id="btn-pers-continuer" class="bouton bouton-petit" value="Continuer">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FENÊTRE MODALE D'APPRENTISSAGE INTERACTIF -->
+  <div id="modal-lecon" class="modal-fond">
+    <div class="modal-fenetre">
+      <div class="modal-entete">
+        <h2 id="titre-modal-lecon">Parcours d'apprentissage</h2>
+        <input type="button" id="btn-fermer-lecon" class="modal-fermer" value="X">
+      </div>
+      <div class="modal-corps" id="corps-modal-lecon"></div>
+      <div class="modal-pied" id="pied-modal-lecon">
+        <span id="lecon-score-info" class="texte-secondaire"></span>
+        <input type="button" id="btn-valider-quiz" class="bouton bouton-petit" value="Valider mes réponses">
+      </div>
+    </div>
+  </div>
+
+  <!-- Pied de page unifié à 3 colonnes -->
+  <footer class="pied-site">
+    <div class="pied-contenu">
+      <div class="pied-grille-3">
+        <div class="pied-colonne">
+          <h3>Plateforme</h3>
+          <ul class="pied-colonne-liens">
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="eleve.html">Trouver un professeur</a></li>
+            <li><a href="tarifs.html">Tarifs</a></li>
+          </ul>
+        </div>
+        <div class="pied-colonne">
+          <h3>Espaces</h3>
+          <ul class="pied-colonne-liens">
+            <li><a href="eleve.html">Élève / Étudiant</a></li>
+            <li><a href="famille.html">Parent</a></li>
+            <li><a href="professeur.html">Professeur</a></li>
+          </ul>
+        </div>
+        <div class="pied-colonne">
+          <h3>Aide</h3>
+          <ul class="pied-colonne-liens">
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="tarifs.html#faq">Questions fréquentes</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="pied-bas">
+        <div>
+          <a href="index.html" class="logo-pastille-blanche">
+            <img src="images/logo.svg" alt="Dar Taalim - Cours particuliers" width="333" height="96" class="logo-img-pied">
+          </a>
+        </div>
+        <p class="pied-copyright">&copy; Dar Taalim — Projet pédagogique</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="auth.js"></script>
+  <script src="dashboard-eleve.js"></script>
+</body>
+</html>

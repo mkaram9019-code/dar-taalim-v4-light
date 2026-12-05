@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="description" content="Trouvez un professeur particulier au Maroc par matière, ville et tarif.">
+  <meta name="keywords" content="Dar Taalim, professeur particulier, recherche, réservation, cours">
+  <title>Trouver un professeur — Dar Taalim</title>
+  <link rel="icon" type="image/svg+xml" href="images/icon.svg">
+  <link rel="icon" type="image/png" href="images/icon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- En-tête commun -->
+  <header class="entete-site">
+    <div class="entete-contenu">
+      <a href="index.html" class="logo-site">
+        <img src="images/logo.svg" alt="Dar Taalim - Cours particuliers" width="333" height="96" class="logo-img-entete">
+      </a>
+      <input type="button" id="btn-menu" class="bouton-menu" value="Menu">
+      <nav id="nav-principale" class="nav-principale">
+        <a href="index.html">Accueil</a>
+        <a href="eleve.html" class="lien-actif">Trouver un professeur</a>
+        <a href="tarifs.html">Tarifs</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <div id="zone-compte" class="zone-compte">
+        <a href="connexion.html" class="lien-compte">Se connecter</a>
+        <a href="inscription.html" class="bouton bouton-petit">S'inscrire</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="conteneur">
+    <!-- Fil d'Ariane -->
+    <nav class="fil-ariane">
+      <a href="index.html">Accueil</a> &rsaquo; <span>Trouver un professeur</span>
+    </nav>
+
+    <h1>Trouver un professeur</h1>
+    <p class="texte-secondaire">
+      Filtrez les profils par matière, ville et tarif horaire.
+    </p>
+
+    <!-- Formulaire de recherche multicritère -->
+    <section class="carte-formulaire">
+      <h2>Critères de recherche</h2>
+      <form id="form-recherche">
+        <div class="grille-champs">
+          <div class="champ-groupe">
+            <span class="libelle-champ">Matière</span>
+            <select id="filtre-matiere">
+              <option value="Toutes">Toutes</option>
+              <option value="Maths">Maths</option>
+              <option value="Physique">Physique</option>
+              <option value="Chimie">Chimie</option>
+              <option value="Informatique">Informatique</option>
+              <option value="Français">Français</option>
+              <option value="Anglais">Anglais</option>
+            </select>
+          </div>
+
+          <div class="champ-groupe">
+            <span class="libelle-champ">Ville</span>
+            <select id="filtre-ville">
+              <option value="Toutes">Toutes</option>
+              <option value="Marrakech">Marrakech</option>
+              <option value="Casablanca">Casablanca</option>
+              <option value="Rabat">Rabat</option>
+              <option value="Agadir">Agadir</option>
+              <option value="Tanger">Tanger</option>
+            </select>
+          </div>
+
+          <div class="champ-groupe">
+            <span class="libelle-champ">Niveau</span>
+            <select id="filtre-niveau">
+              <option value="Tous">Tous</option>
+              <option value="Collège">Collège</option>
+              <option value="Lycée">Lycée</option>
+              <option value="Licence S1–S6">Licence S1–S6</option>
+            </select>
+          </div>
+
+          <div class="champ-groupe">
+            <span class="libelle-champ">Prix maximum (DH/h, ex. 150)</span>
+            <input type="number" id="filtre-prix">
+          </div>
+        </div>
+
+        <div class="champ-groupe champ-pleine-largeur">
+          <span class="libelle-champ">Mode de cours</span>
+          <div class="groupe-options">
+            <span class="option-inline">
+              <input type="radio" id="mode-tous" name="filtre-mode" value="Tous" checked> Tous
+            </span>
+            <span class="option-inline">
+              <input type="radio" id="mode-en-ligne" name="filtre-mode" value="En ligne"> En ligne
+            </span>
+            <span class="option-inline">
+              <input type="radio" id="mode-domicile" name="filtre-mode" value="À domicile"> À domicile
+            </span>
+          </div>
+        </div>
+
+        <div class="groupe-options">
+          <input type="submit" class="bouton" value="Rechercher">
+          <input type="button" id="btn-reinitialiser" class="bouton bouton-secondaire" value="Réinitialiser">
+        </div>
+      </form>
+    </section>
+
+    <!-- Compteur et grille des professeurs -->
+    <section class="section-bloc">
+      <p id="compteur-profs" class="texte-secondaire texte-gras">10 professeurs trouvés</p>
+      <div id="retour-resa-public" class="message-retour"></div>
+      <div id="liste-profs" class="grille-profs"></div>
+    </section>
+
+    <!-- Formulaire de réservation d'un cours d'essai -->
+    <section id="zone-reservation" class="carte-formulaire">
+      <h2>Réserver un cours d'essai</h2>
+      <p class="texte-secondaire">
+        Cliquez sur « Réserver un essai » dans une carte professeur ci-dessus ou saisissez votre demande.
+      </p>
+      <form id="form-reservation">
+        <div class="grille-champs">
+          <div class="champ-groupe">
+            <span class="libelle-champ">Professeur sélectionné</span>
+            <input type="text" id="resa-prof">
+          </div>
+          <div class="champ-groupe">
+            <span class="libelle-champ">Nom de l'élève ou étudiant</span>
+            <input type="text" id="resa-eleve" value="Amine Benjelloun">
+          </div>
+          <div class="champ-groupe">
+            <span class="libelle-champ">Date souhaitée (JJ/MM/AAAA)</span>
+            <input type="text" id="resa-date" value="05/12/2026">
+          </div>
+          <div class="champ-groupe">
+            <span class="libelle-champ">Créneau horaire</span>
+            <select id="resa-creneau">
+              <option value="">Choisir un créneau</option>
+              <option value="09h00 – 10h30">09h00 – 10h30</option>
+              <option value="14h00 – 15h30">14h00 – 15h30</option>
+              <option value="18h00 – 19h30">18h00 – 19h30</option>
+            </select>
+          </div>
+          <div class="champ-groupe">
+            <span class="libelle-champ">Mode souhaité</span>
+            <select id="resa-mode">
+              <option value="En ligne">En ligne</option>
+              <option value="À domicile">À domicile</option>
+            </select>
+          </div>
+        </div>
+        <input type="submit" class="bouton" value="Confirmer la séance d'essai">
+        <div id="retour-reservation" class="message-retour"></div>
+      </form>
+    </section>
+
+    <!-- Tableau Mes réservations en mémoire -->
+    <section class="section-bloc">
+      <h2>Mes réservations</h2>
+      <div class="conteneur-tableau">
+        <table>
+          <caption>Réservations enregistrées durant votre visite</caption>
+          <thead>
+            <tr>
+              <th>Référence</th>
+              <th>Professeur</th>
+              <th>Date</th>
+              <th>Créneau</th>
+              <th>Mode</th>
+              <th>Statut</th>
+            </tr>
+          </thead>
+          <tbody id="tbody-reservations-eleve">
+            <tr>
+              <td colspan="6" class="texte-secondaire">Aucune réservation pour le moment. Choisissez un professeur ci-dessus.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <!-- Pied de page unifié à 3 colonnes -->
+  <footer class="pied-site">
+    <div class="pied-contenu">
+      <div class="pied-grille-3">
+        <div class="pied-colonne">
+          <h3>Plateforme</h3>
+          <ul class="pied-colonne-liens">
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="eleve.html">Trouver un professeur</a></li>
+            <li><a href="tarifs.html">Tarifs</a></li>
+          </ul>
+        </div>
+        <div class="pied-colonne">
+          <h3>Espaces</h3>
+          <ul class="pied-colonne-liens">
+            <li><a href="eleve.html">Élève / Étudiant</a></li>
+            <li><a href="famille.html">Parent</a></li>
+            <li><a href="professeur.html">Professeur</a></li>
+          </ul>
+        </div>
+        <div class="pied-colonne">
+          <h3>Aide</h3>
+          <ul class="pied-colonne-liens">
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="tarifs.html#faq">Questions fréquentes</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="pied-bas">
+        <div>
+          <a href="index.html" class="logo-pastille-blanche">
+            <img src="images/logo.svg" alt="Dar Taalim - Cours particuliers" width="333" height="96" class="logo-img-pied">
+          </a>
+        </div>
+        <p class="pied-copyright">&copy; Dar Taalim — Projet pédagogique</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

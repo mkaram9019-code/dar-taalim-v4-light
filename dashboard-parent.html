@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="description" content="Tableau de bord Parent : cours, devoirs et progrès de vos enfants.">
+  <meta name="keywords" content="Dar Taalim, tableau de bord parent, suivi scolaire, devoirs, enfants">
+  <title>Tableau de bord Parent — Dar Taalim</title>
+  <link rel="icon" type="image/svg+xml" href="images/icon.svg">
+  <link rel="icon" type="image/png" href="images/icon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- En-tête commun unifié -->
+  <header class="entete-site">
+    <div class="entete-contenu">
+      <a href="index.html" class="logo-site">
+        <img src="images/logo.svg" alt="Dar Taalim - Cours particuliers" width="333" height="96" class="logo-img-entete">
+      </a>
+      <input type="button" id="btn-menu" class="bouton-menu" value="Menu">
+      <nav id="nav-principale" class="nav-principale">
+        <a href="index.html">Accueil</a>
+        <a href="eleve.html">Trouver un professeur</a>
+        <a href="tarifs.html">Tarifs</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <div id="zone-compte" class="zone-compte">
+        <a href="connexion.html" class="lien-compte">Se connecter</a>
+        <a href="inscription.html" class="bouton bouton-petit">S'inscrire</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Bloc affiché si l'utilisateur n'a pas le rôle Parent -->
+  <div id="bloc-protection-parent" class="conteneur" style="display: none;"></div>
+
+  <!-- Contenu principal Parent -->
+  <div id="contenu-dashboard-parent" style="display: none;">
+    <!-- Bandeau supérieur sombre -->
+    <section class="parent-bandeau-sombre">
+      <div class="conteneur parent-bandeau-contenu">
+        <div class="parent-bandeau-ligne">
+          <div class="ligne-flex-centre">
+            <a href="index.html" class="parent-bandeau-marque">
+              <img src="images/icon.svg" alt="Dar Taalim - Cours particuliers" width="96" height="96" class="dash-marque-icone">
+              <span class="dash-marque-texte dash-marque-texte-blanc">DAR TAALIM</span>
+            </a>
+            <div>
+              <h1 id="parent-bienvenue">Bienvenue</h1>
+              <p class="parent-bandeau-sous">Suivez les cours et devoirs de vos enfants.</p>
+            </div>
+          </div>
+          <a href="famille.html" class="parent-bandeau-lien">Budget parent &rsaquo;</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Barre d'onglets : Activité, Devoirs, Paramètres -->
+    <nav class="parent-onglets-barre">
+      <div class="parent-onglets-liste">
+        <input type="button" class="parent-onglet-btn actif" value="Activité">
+        <input type="button" class="parent-onglet-btn" value="Devoirs">
+        <input type="button" class="parent-onglet-btn" value="Paramètres">
+      </div>
+    </nav>
+
+    <div class="conteneur parent-main-contenu">
+      <!-- ONGLET 1 : ACTIVITÉ -->
+      <section id="tab-parent-activite">
+        <div class="entete-ligne-action">
+          <h2 class="sans-marge-bas">Mes enfants</h2>
+          <input type="button" id="btn-ajouter-enfant-haut" class="bouton bouton-secondaire bouton-petit" value="Ajouter un enfant">
+        </div>
+
+        <div id="conteneur-mes-enfants"></div>
+      </section>
+
+      <!-- ONGLET 2 : DEVOIRS -->
+      <section id="tab-parent-devoirs" style="display: none;">
+        <h2>Devoirs de mes enfants</h2>
+        <div id="conteneur-devoirs-enfants"></div>
+      </section>
+
+      <!-- ONGLET 3 : PARAMÈTRES -->
+      <section id="tab-parent-parametres" style="display: none;">
+        <h2>Paramètres du compte parent</h2>
+        <div class="carte-formulaire">
+          <form id="form-params-parent">
+            <div class="grille-champs">
+              <div class="champ-groupe">
+                <span class="libelle-champ">Prénom</span>
+                <input type="text" id="param-parent-prenom">
+              </div>
+              <div class="champ-groupe">
+                <span class="libelle-champ">Nom</span>
+                <input type="text" id="param-parent-nom">
+              </div>
+              <div class="champ-groupe">
+                <span class="libelle-champ">Email</span>
+                <input type="email" id="param-parent-email">
+              </div>
+            </div>
+            <input type="submit" class="bouton bouton-petit" value="Enregistrer les modifications">
+            <div id="retour-params-parent" class="message-retour"></div>
+          </form>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- FENÊTRE MODALE « AJOUTER UN ENFANT » -->
+  <div id="modal-enfant" class="modal-fond">
+    <div class="modal-fenetre modal-etroit">
+      <div class="modal-entete">
+        <h2 id="titre-modal-enfant">Ajouter un enfant</h2>
+        <input type="button" id="btn-fermer-modal-enfant" class="modal-fermer" value="X">
+      </div>
+
+      <div class="modal-corps">
+        <!-- Étape 1 : Votre enfant a-t-il déjà un compte ? -->
+        <div id="enfant-etape-question">
+          <p class="texte-gras espace-bas-petit">Votre enfant a-t-il déjà un compte ?</p>
+          <div id="bloc-radio-oui" class="option-radio-liste">
+            <input type="radio" id="enfant-compte-oui" name="enfant-a-compte" value="oui">
+            <span>Oui, mon enfant a déjà un compte élève</span>
+          </div>
+          <div id="bloc-radio-non" class="option-radio-liste">
+            <input type="radio" id="enfant-compte-non" name="enfant-a-compte" value="non">
+            <span>Non, créer un nouveau compte pour mon enfant</span>
+          </div>
+          <div id="retour-enfant-question" class="message-retour"></div>
+        </div>
+
+        <!-- Branche OUI : Saisir l'email de l'enfant pour le relier -->
+        <div id="enfant-etape-oui" style="display: none;">
+          <p class="texte-secondaire">
+            Saisissez l'email du compte élève de votre enfant (ex : salma.alaoui@demo.ma).
+          </p>
+          <div class="champ-groupe champ-pleine-largeur">
+            <span class="libelle-champ">Adresse email de l'enfant</span>
+            <input type="email" id="enfant-email-existant">
+          </div>
+          <div id="retour-enfant-oui" class="message-retour"></div>
+        </div>
+
+        <!-- Branche NON (2a) : Date de naissance de l'enfant -->
+        <div id="enfant-etape-dob" style="display: none;">
+          <p class="texte-gras espace-bas-petit">Date de naissance de l'enfant</p>
+          <div class="champ-groupe champ-pleine-largeur">
+            <span class="libelle-champ">Mois et année</span>
+            <div class="ligne-dob">
+              <select id="enfant-dob-mois"></select>
+              <select id="enfant-dob-annee"></select>
+            </div>
+          </div>
+          <div id="retour-enfant-dob" class="message-retour"></div>
+        </div>
+
+        <!-- Branche NON (2b) : Prénom, Nom, Email OU Nom d'utilisateur + Mot de passe -->
+        <div id="enfant-etape-creation" style="display: none;">
+          <p class="texte-secondaire espace-bas-petit">
+            Identifiants du compte enfant.
+          </p>
+          <div class="grille-champs">
+            <div class="champ-groupe">
+              <span class="libelle-champ">Prénom <span class="label-requis-tag">obligatoire</span></span>
+              <input type="text" id="enfant-prenom">
+            </div>
+            <div class="champ-groupe">
+              <span class="libelle-champ">Nom <span class="label-requis-tag">obligatoire</span></span>
+              <input type="text" id="enfant-nom">
+            </div>
+          </div>
+
+          <div id="bloc-enfant-email" class="champ-groupe champ-pleine-largeur">
+            <span class="libelle-champ">Adresse email de l'enfant</span>
+            <input type="email" id="enfant-email-nouveau">
+            <input type="button" id="btn-basculer-pseudo" class="lien-retour-role lien-bascule-inline" value="Créer plutôt un nom d'utilisateur">
+          </div>
+
+          <div id="bloc-enfant-pseudo" class="champ-groupe champ-pleine-largeur" style="display: none;">
+            <span class="libelle-champ">Nom d'utilisateur de l'enfant</span>
+            <input type="text" id="enfant-pseudo-nouveau">
+            <input type="button" id="btn-basculer-email" class="lien-retour-role lien-bascule-inline" value="Utiliser plutôt une adresse email">
+          </div>
+
+          <div class="champ-groupe champ-pleine-largeur">
+            <span class="libelle-champ">Mot de passe (8 caractères minimum)</span>
+            <div class="champ-mdp-conteneur">
+              <input type="password" id="enfant-mdp-nouveau">
+              <input type="button" id="btn-oeil-enfant" class="mdp-oeil-btn" value="Afficher">
+            </div>
+          </div>
+
+          <div id="retour-enfant-creation" class="message-retour"></div>
+        </div>
+      </div>
+
+      <div class="modal-pied">
+        <input type="button" id="btn-enfant-retour" class="bouton bouton-secondaire bouton-petit" style="display: none;" value="Retour">
+        <span></span>
+        <input type="button" id="btn-enfant-suivant" class="bouton bouton-petit" value="Suivant">
+      </div>
+    </div>
+  </div>
+
+  <!-- Pied de page unifié à 3 colonnes -->
+  <footer class="pied-site">
+    <div class="pied-contenu">
+      <div class="pied-grille-3">
+        <div class="pied-colonne">
+          <h3>Plateforme</h3>
+          <ul class="pied-colonne-liens">
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="eleve.html">Trouver un professeur</a></li>
+            <li><a href="tarifs.html">Tarifs</a></li>
+          </ul>
+        </div>
+        <div class="pied-colonne">
+          <h3>Espaces</h3>
+          <ul class="pied-colonne-liens">
+            <li><a href="eleve.html">Élève / Étudiant</a></li>
+            <li><a href="famille.html">Parent</a></li>
+            <li><a href="professeur.html">Professeur</a></li>
+          </ul>
+        </div>
+        <div class="pied-colonne">
+          <h3>Aide</h3>
+          <ul class="pied-colonne-liens">
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="tarifs.html#faq">Questions fréquentes</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="pied-bas">
+        <div>
+          <a href="index.html" class="logo-pastille-blanche">
+            <img src="images/logo.svg" alt="Dar Taalim - Cours particuliers" width="333" height="96" class="logo-img-pied">
+          </a>
+        </div>
+        <p class="pied-copyright">&copy; Dar Taalim — Projet pédagogique</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="auth.js"></script>
+  <script src="dashboard-parent.js"></script>
+</body>
+</html>

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="description" content="Contactez Dar Taalim à Marrakech par formulaire, téléphone ou email.">
+  <meta name="keywords" content="Dar Taalim, contact, Marrakech, Guéliz, téléphone, email">
+  <title>Contact — Dar Taalim</title>
+  <link rel="icon" type="image/svg+xml" href="images/icon.svg">
+  <link rel="icon" type="image/png" href="images/icon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- En-tête commun -->
+  <header class="entete-site">
+    <div class="entete-contenu">
+      <a href="index.html" class="logo-site">
+        <img src="images/logo.svg" alt="Dar Taalim - Cours particuliers" width="333" height="96" class="logo-img-entete">
+      </a>
+      <input type="button" id="btn-menu" class="bouton-menu" value="Menu">
+      <nav id="nav-principale" class="nav-principale">
+        <a href="index.html">Accueil</a>
+        <a href="eleve.html">Trouver un professeur</a>
+        <a href="tarifs.html">Tarifs</a>
+        <a href="contact.html" class="lien-actif">Contact</a>
+      </nav>
+      <div id="zone-compte" class="zone-compte">
+        <a href="connexion.html" class="lien-compte">Se connecter</a>
+        <a href="inscription.html" class="bouton bouton-petit">S'inscrire</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="conteneur">
+    <!-- Fil d'Ariane -->
+    <nav class="fil-ariane">
+      <a href="index.html">Accueil</a> &rsaquo; <span>Contact</span>
+    </nav>
+
+    <h1>Contactez Dar Taalim</h1>
+    <p class="texte-secondaire">
+      Une question sur les cours ou les tarifs ? Écrivez-nous.
+    </p>
+
+    <!-- Formulaire de contact validé en JS -->
+    <section class="carte-formulaire">
+      <h2>Envoyer un message</h2>
+      <form id="form-contact">
+        <div class="grille-champs">
+          <div class="champ-groupe">
+            <span class="libelle-champ">Nom complet</span>
+            <input type="text" id="contact-nom">
+          </div>
+          <div class="champ-groupe">
+            <span class="libelle-champ">Adresse email</span>
+            <input type="email" id="contact-email">
+          </div>
+          <div class="champ-groupe">
+            <span class="libelle-champ">Sujet</span>
+            <select id="contact-sujet">
+              <option value="">Choisir un sujet</option>
+              <option value="Recherche de professeur">Recherche de professeur</option>
+              <option value="Accompagnement parent">Accompagnement parent</option>
+              <option value="Candidature professeur">Candidature professeur</option>
+              <option value="Tarifs et formules">Tarifs et formules</option>
+              <option value="Autre question">Autre question</option>
+            </select>
+          </div>
+        </div>
+        <div class="champ-groupe champ-pleine-largeur">
+          <span class="libelle-champ">Message (10 caractères minimum)</span>
+          <textarea id="contact-message" rows="4"></textarea>
+        </div>
+        <input type="submit" class="bouton" value="Envoyer le message">
+        <div id="retour-contact" class="message-retour"></div>
+      </form>
+    </section>
+
+    <!-- Coordonnées et localisation à Marrakech -->
+    <section class="grille-cartes grille-deux">
+      <article class="carte">
+        <h2>Nos coordonnées</h2>
+        <p><strong>Adresse :</strong> Avenue Mohammed V, Guéliz, 40000 Marrakech, Maroc</p>
+        <p><strong>Téléphone :</strong> +212 5 24 43 21 00</p>
+        <p><strong>Email :</strong> contact@dar-taalim.ma</p>
+        <p><strong>Horaires :</strong> Lundi au samedi, de 9h00 à 19h00</p>
+      </article>
+
+      <article class="carte">
+        <h2>Localisation à Marrakech</h2>
+        <p class="texte-secondaire">
+          Accueil pédagogique au quartier Guéliz, Marrakech.
+        </p>
+        <p>
+          <a href="https://maps.google.com/?q=Marrakech,Maroc" target="_blank" class="bouton bouton-secondaire bouton-petit">Ouvrir dans Google Maps</a>
+        </p>
+        <div class="cadre-carte">
+          <iframe
+            title="Carte Google Maps de Marrakech"
+            src="https://maps.google.com/maps?q=Marrakech,Maroc&amp;t=&amp;z=13&amp;ie=UTF8&amp;iwloc=&amp;output=embed">
+          </iframe>
+        </div>
+      </article>
+    </section>
+  </div>
+
+  <!-- Pied de page unifié à 3 colonnes -->
+  <footer class="pied-site">
+    <div class="pied-contenu">
+      <div class="pied-grille-3">
+        <div class="pied-colonne">
+          <h3>Plateforme</h3>
+          <ul class="pied-colonne-liens">
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="eleve.html">Trouver un professeur</a></li>
+            <li><a href="tarifs.html">Tarifs</a></li>
+          </ul>
+        </div>
+        <div class="pied-colonne">
+          <h3>Espaces</h3>
+          <ul class="pied-colonne-liens">
+            <li><a href="eleve.html">Élève / Étudiant</a></li>
+            <li><a href="famille.html">Parent</a></li>
+            <li><a href="professeur.html">Professeur</a></li>
+          </ul>
+        </div>
+        <div class="pied-colonne">
+          <h3>Aide</h3>
+          <ul class="pied-colonne-liens">
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="tarifs.html#faq">Questions fréquentes</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="pied-bas">
+        <div>
+          <a href="index.html" class="logo-pastille-blanche">
+            <img src="images/logo.svg" alt="Dar Taalim - Cours particuliers" width="333" height="96" class="logo-img-pied">
+          </a>
+        </div>
+        <p class="pied-copyright">&copy; Dar Taalim — Projet pédagogique</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

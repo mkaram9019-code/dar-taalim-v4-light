@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="description" content="Connectez-vous à votre espace Élève / Étudiant, Parent ou Professeur.">
+  <meta name="keywords" content="Dar Taalim, connexion, espace élève, espace parent, espace professeur">
+  <title>Connexion — Dar Taalim</title>
+  <link rel="icon" type="image/svg+xml" href="images/icon.svg">
+  <link rel="icon" type="image/png" href="images/icon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- En-tête commun -->
+  <header class="entete-site">
+    <div class="entete-contenu">
+      <a href="index.html" class="logo-site">
+        <img src="images/logo.svg" alt="Dar Taalim - Cours particuliers" width="333" height="96" class="logo-img-entete">
+      </a>
+      <input type="button" id="btn-menu" class="bouton-menu" value="Menu">
+      <nav id="nav-principale" class="nav-principale">
+        <a href="index.html">Accueil</a>
+        <a href="eleve.html">Trouver un professeur</a>
+        <a href="tarifs.html">Tarifs</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <div id="zone-compte" class="zone-compte">
+        <a href="connexion.html" class="lien-compte">Se connecter</a>
+        <a href="inscription.html" class="bouton bouton-petit">S'inscrire</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="conteneur auth-section">
+    <nav class="fil-ariane">
+      <a href="index.html">Accueil</a> <span>&rsaquo;</span> <span>Connexion</span>
+    </nav>
+
+    <div class="auth-grille">
+      <aside class="auth-colonne-visuel">
+        <img src="images/icon.svg" alt="Dar Taalim - Cours particuliers" width="96" height="96" class="logo-icon-visuel">
+        <h2 class="titre-centre">Bon retour !</h2>
+        <p class="texte-secondaire">
+          Retrouvez vos cours, devoirs et progrès en un clic.
+        </p>
+      </aside>
+
+      <div class="auth-colonne-formulaire">
+        <img src="images/logo.svg" alt="Dar Taalim - Cours particuliers" width="333" height="96" class="logo-auth-centre">
+        <h1>Se connecter</h1>
+
+        <form id="form-connexion-auth">
+          <div class="champ-groupe champ-pleine-largeur">
+            <span class="libelle-champ">Email ou nom d'utilisateur</span>
+            <input type="text" id="cnx-identifiant">
+            <span class="texte-secondaire texte-petit">Exemple : nom@exemple.ma</span>
+          </div>
+
+          <div class="champ-groupe champ-pleine-largeur">
+            <span class="libelle-champ">Mot de passe</span>
+            <div class="champ-mdp-conteneur">
+              <input type="password" id="cnx-mdp">
+              <input type="button" id="btn-oeil-cnx" class="mdp-oeil-btn" value="Afficher">
+            </div>
+          </div>
+
+          <input type="submit" class="bouton bouton-pleine-largeur-submit" value="Se connecter">
+          <div id="retour-connexion-auth" class="message-retour"></div>
+        </form>
+
+        <p class="texte-secondaire espace-haut-moyen">
+          Pas encore de compte ? <a href="inscription.html"><strong>S'inscrire</strong></a>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pied de page unifié à 3 colonnes -->
+  <footer class="pied-site">
+    <div class="pied-contenu">
+      <div class="pied-grille-3">
+        <div class="pied-colonne">
+          <h3>Plateforme</h3>
+          <ul class="pied-colonne-liens">
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="eleve.html">Trouver un professeur</a></li>
+            <li><a href="tarifs.html">Tarifs</a></li>
+          </ul>
+        </div>
+        <div class="pied-colonne">
+          <h3>Espaces</h3>
+          <ul class="pied-colonne-liens">
+            <li><a href="eleve.html">Élève / Étudiant</a></li>
+            <li><a href="famille.html">Parent</a></li>
+            <li><a href="professeur.html">Professeur</a></li>
+          </ul>
+        </div>
+        <div class="pied-colonne">
+          <h3>Aide</h3>
+          <ul class="pied-colonne-liens">
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="tarifs.html#faq">Questions fréquentes</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="pied-bas">
+        <div>
+          <a href="index.html" class="logo-pastille-blanche">
+            <img src="images/logo.svg" alt="Dar Taalim - Cours particuliers" width="333" height="96" class="logo-img-pied">
+          </a>
+        </div>
+        <p class="pied-copyright">&copy; Dar Taalim — Projet pédagogique</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="auth.js"></script>
+</body>
+</html>

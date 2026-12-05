@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="description" content="Suivez les cours de votre enfant et estimez votre budget mensuel.">
+  <meta name="keywords" content="Dar Taalim, espace parent, suivi scolaire, calculateur budget">
+  <title>Espace Parent — Dar Taalim</title>
+  <link rel="icon" type="image/svg+xml" href="images/icon.svg">
+  <link rel="icon" type="image/png" href="images/icon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- En-tête commun -->
+  <header class="entete-site">
+    <div class="entete-contenu">
+      <a href="index.html" class="logo-site">
+        <img src="images/logo.svg" alt="Dar Taalim - Cours particuliers" width="333" height="96" class="logo-img-entete">
+      </a>
+      <input type="button" id="btn-menu" class="bouton-menu" value="Menu">
+      <nav id="nav-principale" class="nav-principale">
+        <a href="index.html">Accueil</a>
+        <a href="eleve.html">Trouver un professeur</a>
+        <a href="tarifs.html">Tarifs</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <div id="zone-compte" class="zone-compte">
+        <a href="connexion.html" class="lien-compte">Se connecter</a>
+        <a href="inscription.html" class="bouton bouton-petit">S'inscrire</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="conteneur">
+    <!-- Fil d'Ariane -->
+    <nav class="fil-ariane">
+      <a href="index.html">Accueil</a> &rsaquo; <span>Espace Parent</span>
+    </nav>
+
+    <h1>Espace Parent</h1>
+    <p class="texte-secondaire">
+      Suivez les séances de votre enfant et votre budget mensuel.
+    </p>
+
+    <!-- Carte profil famille -->
+    <section class="carte-formulaire">
+      <span class="badge badge-succes">Espace Parent</span>
+      <h2>Famille Alaoui</h2>
+      <p><strong>Email :</strong> famille@exemple.ma &mdash; <strong>Enfants suivis :</strong> Salma (2<sup>e</sup> Bac) et Adam (3<sup>e</sup> Collège)</p>
+    </section>
+
+    <!-- Tableau de suivi des réservations -->
+    <section class="section-bloc">
+      <h2>Suivi des réservations</h2>
+      <div class="conteneur-tableau">
+        <table>
+          <caption>Récapitulatif hebdomadaire des cours programmés</caption>
+          <thead>
+            <tr>
+              <th>Élève</th>
+              <th>Matière</th>
+              <th>Professeur</th>
+              <th>Mode</th>
+              <th>Statut</th>
+              <th>Montant</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td rowspan="2">Salma (2<sup>e</sup> Bac)</td>
+              <td>Mathématiques</td>
+              <td>Pr. Salma El Amrani</td>
+              <td>En ligne</td>
+              <td><span class="badge badge-succes">Confirmé</span></td>
+              <td>280 DH</td>
+            </tr>
+            <tr>
+              <td>Physique</td>
+              <td>Pr. Nadia Tazi</td>
+              <td>À domicile</td>
+              <td><span class="badge badge-accent">Séance d'essai</span></td>
+              <td>0 DH</td>
+            </tr>
+            <tr>
+              <td>Adam (3<sup>e</sup> Collège)</td>
+              <td>Français</td>
+              <td>Pr. Hind Chraïbi</td>
+              <td>En ligne</td>
+              <td><span class="badge">En attente</span></td>
+              <td>110 DH</td>
+            </tr>
+          </tbody>
+          <tfoot>
+            <tr>
+              <td colspan="5">Total hebdomadaire estimé</td>
+              <td>390 DH</td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+    </section>
+
+    <!-- Calculateur interactif de budget mensuel -->
+    <section class="carte-formulaire">
+      <h2>Calculateur de budget mensuel</h2>
+      <form id="form-budget">
+        <div class="grille-champs">
+          <div class="champ-groupe">
+            <span class="libelle-champ">Séances par semaine</span>
+            <input type="number" id="budget-seances" value="2">
+          </div>
+          <div class="champ-groupe">
+            <span class="libelle-champ">Prix horaire (DH)</span>
+            <input type="number" id="budget-prix" value="130">
+          </div>
+          <div class="champ-groupe">
+            <span class="libelle-champ">Durée d'une séance</span>
+            <select id="budget-duree">
+              <option value="60">1 heure</option>
+              <option value="90" selected>1 h 30</option>
+              <option value="120">2 heures</option>
+            </select>
+          </div>
+        </div>
+        <input type="submit" class="bouton" value="Calculer le budget">
+        <div id="resultat-budget" class="message-retour"></div>
+      </form>
+    </section>
+
+    <!-- Formulaire Demander conseil -->
+    <section class="carte-formulaire">
+      <h2>Demander conseil à un conseiller</h2>
+      <form id="form-conseil">
+        <div class="grille-champs">
+          <div class="champ-groupe">
+            <span class="libelle-champ">Nom du parent</span>
+            <input type="text" id="conseil-parent" value="Famille Alaoui">
+          </div>
+          <div class="champ-groupe">
+            <span class="libelle-champ">Adresse email</span>
+            <input type="email" id="conseil-email" value="famille@exemple.ma">
+          </div>
+          <div class="champ-groupe">
+            <span class="libelle-champ">Classe de l'enfant</span>
+            <select id="conseil-classe">
+              <option value="">Choisir une classe</option>
+              <option value="Collège">Collège</option>
+              <option value="Tronc commun">Lycée — Tronc commun</option>
+              <option value="1re Bac">Lycée — 1re Bac</option>
+              <option value="2e Bac">Lycée — 2e Bac</option>
+              <option value="Licence">Université — Licence</option>
+            </select>
+          </div>
+        </div>
+        <div class="champ-groupe champ-pleine-largeur">
+          <span class="libelle-champ">Objectifs et matières (10 caractères minimum)</span>
+          <textarea id="conseil-besoin" rows="3"></textarea>
+        </div>
+        <input type="submit" class="bouton" value="Envoyer la demande">
+        <div id="retour-conseil" class="message-retour"></div>
+      </form>
+    </section>
+  </div>
+
+  <!-- Pied de page unifié à 3 colonnes -->
+  <footer class="pied-site">
+    <div class="pied-contenu">
+      <div class="pied-grille-3">
+        <div class="pied-colonne">
+          <h3>Plateforme</h3>
+          <ul class="pied-colonne-liens">
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="eleve.html">Trouver un professeur</a></li>
+            <li><a href="tarifs.html">Tarifs</a></li>
+          </ul>
+        </div>
+        <div class="pied-colonne">
+          <h3>Espaces</h3>
+          <ul class="pied-colonne-liens">
+            <li><a href="eleve.html">Élève / Étudiant</a></li>
+            <li><a href="famille.html">Parent</a></li>
+            <li><a href="professeur.html">Professeur</a></li>
+          </ul>
+        </div>
+        <div class="pied-colonne">
+          <h3>Aide</h3>
+          <ul class="pied-colonne-liens">
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="tarifs.html#faq">Questions fréquentes</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="pied-bas">
+        <div>
+          <a href="index.html" class="logo-pastille-blanche">
+            <img src="images/logo.svg" alt="Dar Taalim - Cours particuliers" width="333" height="96" class="logo-img-pied">
+          </a>
+        </div>
+        <p class="pied-copyright">&copy; Dar Taalim — Projet pédagogique</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

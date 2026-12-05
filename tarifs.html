@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="description" content="Tarifs des cours particuliers au Maroc : formules, niveaux et simulateur mensuel.">
+  <meta name="keywords" content="Dar Taalim, tarifs, cours particuliers, formules, simulateur budget">
+  <title>Tarifs et formules — Dar Taalim</title>
+  <link rel="icon" type="image/svg+xml" href="images/icon.svg">
+  <link rel="icon" type="image/png" href="images/icon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- En-tête commun -->
+  <header class="entete-site">
+    <div class="entete-contenu">
+      <a href="index.html" class="logo-site">
+        <img src="images/logo.svg" alt="Dar Taalim - Cours particuliers" width="333" height="96" class="logo-img-entete">
+      </a>
+      <input type="button" id="btn-menu" class="bouton-menu" value="Menu">
+      <nav id="nav-principale" class="nav-principale">
+        <a href="index.html">Accueil</a>
+        <a href="eleve.html">Trouver un professeur</a>
+        <a href="tarifs.html" class="lien-actif">Tarifs</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <div id="zone-compte" class="zone-compte">
+        <a href="connexion.html" class="lien-compte">Se connecter</a>
+        <a href="inscription.html" class="bouton bouton-petit">S'inscrire</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="conteneur">
+    <!-- Fil d'Ariane -->
+    <nav class="fil-ariane">
+      <a href="index.html">Accueil</a> &rsaquo; <span>Tarifs</span>
+    </nav>
+
+    <!-- 1. En-tête clair -->
+    <section class="section-bloc">
+      <h1 class="titre-centre">Des tarifs simples et transparents</h1>
+      <p class="texte-secondaire sous-titre-centre">
+        Choisissez votre rythme, sans engagement, avec séance d'essai offerte.
+      </p>
+
+      <!-- 2. Bascule En ligne / À domicile (+10 %) placée au-dessus des formules -->
+      <div class="bascule-mode-conteneur">
+        <div class="bascule-mode-groupe">
+          <input type="button" id="btn-mode-en-ligne" class="bascule-mode-btn actif" value="En ligne">
+          <input type="button" id="btn-mode-domicile" class="bascule-mode-btn" value="À domicile (+10 %)">
+        </div>
+        <p id="note-mode-tarif" class="texte-secondaire texte-petit">
+          Tarifs en ligne (essai 45 min offert).
+        </p>
+      </div>
+
+      <!-- 3. Les 3 cartes de formules (remplies depuis TARIFS dans script.js) -->
+      <div id="tarifs-grille-formules" class="tarifs-grille-formules"></div>
+    </section>
+
+    <!-- 4. Tarifs par niveau -->
+    <section class="section-bloc">
+      <h2>Tarifs par niveau</h2>
+      <div class="conteneur-tableau">
+        <table>
+          <caption>Fourchettes horaires selon le niveau d'enseignement</caption>
+          <thead>
+            <tr>
+              <th>Niveau</th>
+              <th>Tarif horaire</th>
+              <th>Matières principales</th>
+            </tr>
+          </thead>
+          <tbody id="tbody-tarifs-niveaux"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 5. Comparatif détaillé dépliable via bouton JS -->
+    <section class="section-bloc">
+      <div class="bloc-comparatif-details">
+        <div class="comparatif-entete">
+          <h3 class="texte-gras">Comparatif détaillé des formules</h3>
+          <input type="button" id="btn-toggle-comparatif" class="bouton bouton-secondaire bouton-petit" value="Afficher le comparatif">
+        </div>
+        <div id="zone-comparatif-details" class="conteneur-tableau-sticky" style="display: none;">
+          <table>
+            <caption>Détail complet des formules Découverte, Standard et Intensif</caption>
+            <thead>
+              <tr>
+                <th>Critère</th>
+                <th>Découverte</th>
+                <th class="colonne-recommandee">
+                  Standard <span class="badge badge-accent">Recommandée</span>
+                </th>
+                <th>Intensif</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Tarif horaire de référence</td>
+                <td id="comp-horaire-decouverte">110 DH / h</td>
+                <td id="comp-horaire-standard" class="colonne-recommandee"><strong>130 DH / h</strong></td>
+                <td id="comp-horaire-intensif">150 DH / h</td>
+              </tr>
+              <tr>
+                <td>Estimation mensuelle</td>
+                <td id="comp-mensuel-decouverte">À partir de 440 DH / mois</td>
+                <td id="comp-mensuel-standard" class="colonne-recommandee"><strong>À partir de 1 040 DH / mois</strong></td>
+                <td id="comp-mensuel-intensif">À partir de 1 800 DH / mois</td>
+              </tr>
+              <tr>
+                <td>Première séance d'essai</td>
+                <td colspan="3">Offerte sur toutes les formules (45 minutes en ligne ou à domicile)</td>
+              </tr>
+              <tr>
+                <td>Volume conseillé</td>
+                <td>1 séance / semaine</td>
+                <td class="colonne-recommandee">2 séances / semaine</td>
+                <td>3 à 4 séances / semaine</td>
+              </tr>
+              <tr>
+                <td>Suivi et supports</td>
+                <td>Exercices corrigés en séance</td>
+                <td class="colonne-recommandee">Fiches de révision + bilan mensuel</td>
+                <td>Plan hebdomadaire + annales</td>
+              </tr>
+              <tr>
+                <td>Accompagnement</td>
+                <td>Suivi des devoirs</td>
+                <td class="colonne-recommandee">Compte-rendu envoyé aux parents</td>
+                <td>Préparation ciblée aux examens</td>
+              </tr>
+            </tbody>
+            <tfoot>
+              <tr>
+                <th>Action</th>
+                <td><a href="eleve.html?prixMax=130">Choisir Découverte</a></td>
+                <td class="colonne-recommandee"><a href="eleve.html?prixMax=150" class="bouton bouton-petit">Choisir Standard</a></td>
+                <td><a href="eleve.html?prixMax=170">Choisir Intensif</a></td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Calculateur public de budget mensuel -->
+    <section id="calculateur-budget" class="carte-formulaire">
+      <h2>Simulateur de budget mensuel</h2>
+      <form id="form-budget-public">
+        <div class="grille-champs">
+          <div class="champ-groupe">
+            <span class="libelle-champ">Séances par semaine</span>
+            <select id="pub-budget-seances">
+              <option value="1">1 séance / semaine</option>
+              <option value="2" selected>2 séances / semaine</option>
+              <option value="3">3 séances / semaine</option>
+              <option value="4">4 séances / semaine</option>
+            </select>
+          </div>
+          <div class="champ-groupe">
+            <span class="libelle-champ">Durée d'une séance</span>
+            <select id="pub-budget-duree">
+              <option value="60">1 heure</option>
+              <option value="90" selected>1 h 30</option>
+              <option value="120">2 heures</option>
+            </select>
+          </div>
+          <div class="champ-groupe">
+            <span class="libelle-champ">Niveau de l'élève</span>
+            <select id="pub-budget-niveau"></select>
+          </div>
+        </div>
+        <input type="submit" class="bouton bouton-petit" value="Actualiser l'estimation">
+        <div id="pub-resultat-budget" class="message-retour"></div>
+      </form>
+    </section>
+
+    <!-- 7. FAQ limitée à 4 questions courtes -->
+    <section id="faq" class="section-bloc">
+      <h2>Questions fréquentes</h2>
+      <div class="faq-categories-grille">
+        <div class="faq-categorie-bloc">
+          <h3>Tarifs et cours</h3>
+          <div class="faq-item">
+            <input type="button" class="faq-question-btn" id="btn-faq-1" value="+ La première séance est-elle offerte ?">
+            <p id="rep-faq-1" class="faq-reponse" style="display: block;">Oui, une séance d'essai de 45 minutes est offerte à chaque élève.</p>
+          </div>
+          <div class="faq-item">
+            <input type="button" class="faq-question-btn" id="btn-faq-2" value="+ Comment est calculé le tarif mensuel ?">
+            <p id="rep-faq-2" class="faq-reponse" style="display: none;">Séances par semaine &times; 4 semaines &times; tarif horaire (+10 % à domicile).</p>
+          </div>
+        </div>
+
+        <div class="faq-categorie-bloc">
+          <h3>Suivi et compte</h3>
+          <div class="faq-item">
+            <input type="button" class="faq-question-btn" id="btn-faq-3" value="+ Puis-je changer de professeur ?">
+            <p id="rep-faq-3" class="faq-reponse" style="display: none;">Oui, vous changez de matière ou de professeur librement sans frais.</p>
+          </div>
+          <div class="faq-item">
+            <input type="button" class="faq-question-btn" id="btn-faq-4" value="+ Comment réserver un cours d'essai ?">
+            <p id="rep-faq-4" class="faq-reponse" style="display: none;">Choisissez un professeur sur la page Trouver un professeur puis validez votre créneau.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Bandeau CTA final -->
+    <section class="section-bloc">
+      <div class="bandeau-cta-final">
+        <h2>Réservez votre première séance offerte</h2>
+        <p>
+          Trouvez un professeur adapté et fixez votre essai gratuit.
+        </p>
+        <div class="bandeau-cta-actions">
+          <a href="eleve.html" class="bouton bouton-clair">Trouver un professeur</a>
+          <a href="inscription.html" class="bouton bouton-contour-clair">Créer un compte</a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Pied de page unifié à 3 colonnes -->
+  <footer class="pied-site">
+    <div class="pied-contenu">
+      <div class="pied-grille-3">
+        <div class="pied-colonne">
+          <h3>Plateforme</h3>
+          <ul class="pied-colonne-liens">
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="eleve.html">Trouver un professeur</a></li>
+            <li><a href="tarifs.html">Tarifs</a></li>
+          </ul>
+        </div>
+        <div class="pied-colonne">
+          <h3>Espaces</h3>
+          <ul class="pied-colonne-liens">
+            <li><a href="eleve.html">Élève / Étudiant</a></li>
+            <li><a href="famille.html">Parent</a></li>
+            <li><a href="professeur.html">Professeur</a></li>
+          </ul>
+        </div>
+        <div class="pied-colonne">
+          <h3>Aide</h3>
+          <ul class="pied-colonne-liens">
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="tarifs.html#faq">Questions fréquentes</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="pied-bas">
+        <div>
+          <a href="index.html" class="logo-pastille-blanche">
+            <img src="images/logo.svg" alt="Dar Taalim - Cours particuliers" width="333" height="96" class="logo-img-pied">
+          </a>
+        </div>
+        <p class="pied-copyright">&copy; Dar Taalim — Projet pédagogique</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
